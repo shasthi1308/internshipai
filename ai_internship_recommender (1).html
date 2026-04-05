@@ -1,0 +1,1072 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brand: #0f4c81;
+    --brand-light: #e8f2fc;
+    --brand-mid: #1a6ab5;
+    --accent: #e85d26;
+    --accent-light: #fdf0eb;
+    --surface: var(--color-background-primary);
+    --surface2: var(--color-background-secondary);
+    --border: var(--color-border-tertiary);
+    --text: var(--color-text-primary);
+    --muted: var(--color-text-secondary);
+    --hint: var(--color-text-tertiary);
+    --radius: var(--border-radius-lg);
+    --r-sm: var(--border-radius-md);
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  #app {
+    font-family: var(--font-body);
+    color: var(--text);
+    min-height: 600px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0a2d4f 0%, #0f4c81 50%, #1a6ab5 100%);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 20%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.12);
+    border: 0.5px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 span { color: #60b4ff; }
+
+  .hero p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    max-width: 480px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat .num {
+    display: block;
+    font-family: var(--font-head);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .hero-stat .lbl {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-tabs {
+    display: flex;
+    border-bottom: 0.5px solid var(--border);
+    background: var(--surface);
+    overflow-x: auto;
+  }
+
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 0.9rem 1.25rem;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+    font-family: var(--font-body);
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+
+  .nav-tab.active {
+    color: #0f4c81;
+    border-bottom-color: #0f4c81;
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .section { padding: 1.5rem; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  input[type=text], input[type=number], input[type=email], select, textarea {
+    font-family: var(--font-body);
+    font-size: 14px;
+    padding: 10px 12px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: #0f4c81;
+    box-shadow: 0 0 0 3px rgba(15,76,129,0.1);
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: var(--surface2);
+    border: 0.5px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .skill-chip.selected {
+    background: #e8f2fc;
+    border-color: #0f4c81;
+    color: #0f4c81;
+  }
+
+  .skill-chip:hover { border-color: #0f4c81; }
+
+  .cgpa-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .cgpa-slider { flex: 1; }
+
+  .cgpa-val {
+    font-family: var(--font-head);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f4c81;
+    min-width: 40px;
+    text-align: right;
+  }
+
+  .cgpa-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+
+  .cgpa-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #e85d26, #0f4c81);
+    border-radius: 4px;
+    transition: width 0.3s;
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: #0f4c81;
+    color: #fff;
+    border: none;
+    border-radius: var(--r-sm);
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 1rem;
+  }
+
+  .btn-primary:hover { background: #1a6ab5; }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-outline {
+    padding: 8px 16px;
+    background: transparent;
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-sm);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-outline:hover { border-color: #0f4c81; color: #0f4c81; background: #e8f2fc; }
+
+  .card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 12px;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-title {
+    font-family: var(--font-head);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .card-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .match-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-head);
+  }
+
+  .match-high { background: #d4edda; color: #155724; }
+  .match-mid { background: #fff3cd; color: #856404; }
+  .match-low { background: #fde8e8; color: #842029; }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .tag {
+    padding: 3px 9px;
+    background: var(--surface2);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .tag.blue { background: #e8f2fc; color: #0f4c81; border-color: rgba(15,76,129,0.2); }
+  .tag.orange { background: #fdf0eb; color: #e85d26; border-color: rgba(232,93,38,0.2); }
+
+  .internship-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 0.5px solid var(--border);
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .meta-label { font-size: 10px; color: var(--hint); text-transform: uppercase; letter-spacing: 0.04em; }
+  .meta-val { font-size: 13px; font-weight: 500; color: var(--text); }
+
+  .ai-thinking {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--brand-light);
+    border-radius: var(--r-sm);
+    border: 0.5px solid rgba(15,76,129,0.2);
+    margin-bottom: 1rem;
+  }
+
+  .dots span {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #0f4c81;
+    margin: 0 2px;
+    animation: dot-pulse 1.4s ease-in-out infinite;
+  }
+
+  .dots span:nth-child(2) { animation-delay: 0.2s; }
+  .dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes dot-pulse {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  .result-intro {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border-radius: var(--r-sm);
+    border-left: 3px solid #0f4c81;
+  }
+
+  .apply-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 7px 16px;
+    background: #0f4c81;
+    color: #fff;
+    border: none;
+    border-radius: var(--r-sm);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: background 0.15s;
+  }
+
+  .apply-btn:hover { background: #1a6ab5; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .stat-card {
+    background: var(--surface2);
+    border-radius: var(--r-sm);
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: var(--font-head);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f4c81;
+    display: block;
+  }
+
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .profile-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 12px;
+  }
+
+  .profile-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: #0f4c81;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .db-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .db-table th {
+    text-align: left;
+    padding: 8px 10px;
+    background: var(--surface2);
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .db-table td {
+    padding: 8px 10px;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+
+  .db-table tr:last-child td { border-bottom: none; }
+  .db-table tr:hover td { background: var(--surface2); }
+
+  .db-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .db-section h3 {
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .db-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    display: inline-block;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--muted);
+  }
+
+  .empty-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+    opacity: 0.4;
+  }
+
+  .empty-state p { font-size: 14px; }
+
+  .scroll-area { overflow-y: auto; max-height: 420px; }
+
+  .notification {
+    padding: 10px 14px;
+    border-radius: var(--r-sm);
+    font-size: 13px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .notif-success { background: #d4edda; color: #155724; border: 0.5px solid #c3e6cb; }
+  .notif-info { background: #e8f2fc; color: #0f4c81; border: 0.5px solid rgba(15,76,129,0.2); }
+</style>
+
+<div id="app">
+  <div class="hero">
+    <div class="hero-badge">✦ AI-Powered Platform</div>
+    <h1>Find Your <span>Perfect</span><br>Internship Match</h1>
+    <p>Our AI analyzes your skills, CGPA, and interests to surface the internships you're most likely to land.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num" id="stat-students">0</span>
+        <span class="lbl">Students</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num" id="stat-internships">0</span>
+        <span class="lbl">Listings</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num" id="stat-matches">0</span>
+        <span class="lbl">Matches Made</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('profile')">Profile Setup</button>
+    <button class="nav-tab" onclick="switchTab('recommend')">AI Recommendations</button>
+    <button class="nav-tab" onclick="switchTab('students')">Students</button>
+    <button class="nav-tab" onclick="switchTab('database')">Database</button>
+  </div>
+
+  <div id="tab-profile" class="tab-content active">
+    <div class="section">
+      <div id="profile-notif"></div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="inp-name" placeholder="e.g. Priya Sharma" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="inp-email" placeholder="you@university.edu" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Branch / Major</label>
+          <select id="inp-branch">
+            <option value="">Select branch</option>
+            <option>Computer Science</option>
+            <option>Information Technology</option>
+            <option>Electronics & Communication</option>
+            <option>Mechanical Engineering</option>
+            <option>Electrical Engineering</option>
+            <option>Data Science</option>
+            <option>Biotechnology</option>
+            <option>Civil Engineering</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Year of Study</label>
+          <select id="inp-year">
+            <option value="">Select year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>Final Year</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>CGPA / GPA</label>
+        <div class="cgpa-row">
+          <input type="range" class="cgpa-slider" id="cgpa-slider" min="0" max="10" step="0.1" value="7.5" oninput="updateCgpa(this.value)" />
+          <div class="cgpa-val" id="cgpa-display">7.5</div>
+        </div>
+        <div class="cgpa-bar"><div class="cgpa-fill" id="cgpa-fill" style="width:75%"></div></div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Technical Skills</label>
+        <div class="skills-grid" id="skills-grid">
+          <div class="skill-chip" onclick="toggleSkill(this,'Python')">Python</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'JavaScript')">JavaScript</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'Java')">Java</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'C++')">C++</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'React')">React</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'Node.js')">Node.js</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'Machine Learning')">Machine Learning</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'Deep Learning')">Deep Learning</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'Data Analysis')">Data Analysis</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'SQL')">SQL</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'Cloud (AWS/GCP)')">Cloud (AWS/GCP)</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'UI/UX Design')">UI/UX Design</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'Flutter')">Flutter</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'Embedded Systems')">Embedded Systems</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'Computer Vision')">Computer Vision</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'NLP')">NLP</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'Cybersecurity')">Cybersecurity</div>
+          <div class="skill-chip" onclick="toggleSkill(this,'Blockchain')">Blockchain</div>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Preferred Internship Domain</label>
+        <select id="inp-domain">
+          <option value="">Any domain</option>
+          <option>Software Development</option>
+          <option>Data Science / AI</option>
+          <option>Product Management</option>
+          <option>UI/UX Design</option>
+          <option>Cybersecurity</option>
+          <option>Cloud & DevOps</option>
+          <option>Research</option>
+          <option>Hardware / Embedded</option>
+          <option>Finance Technology</option>
+          <option>Game Development</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>About Yourself (optional)</label>
+        <textarea id="inp-about" rows="3" placeholder="Briefly describe your goals, projects, or anything else the AI should know..."></textarea>
+      </div>
+
+      <button class="btn-primary" onclick="saveProfile()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Save Profile & Get Recommendations →
+      </button>
+    </div>
+  </div>
+
+  <div id="tab-recommend" class="tab-content">
+    <div class="section">
+      <div id="ai-status"></div>
+      <div id="results-container">
+        <div class="empty-state">
+          <div class="empty-icon">🎯</div>
+          <p>Save your profile first to get AI-powered recommendations</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-students" class="tab-content">
+    <div class="section">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <div>
+          <div style="font-family:var(--font-head); font-size:15px; font-weight:600;">Registered Students</div>
+          <div style="font-size:12px; color:var(--muted);" id="student-count-lbl">0 students in database</div>
+        </div>
+        <button class="btn-outline" onclick="switchTab('profile')">+ Add Student</button>
+      </div>
+      <div id="students-list">
+        <div class="empty-state"><div class="empty-icon">👩‍🎓</div><p>No students registered yet</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-database" class="tab-content">
+    <div class="section">
+      <div class="stats-grid" id="db-stats"></div>
+
+      <div class="db-section">
+        <h3><span class="db-dot"></span> Internships Table</h3>
+        <div style="overflow-x:auto;">
+          <table class="db-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Domain</th>
+                <th>Min CGPA</th>
+                <th>Required Skills</th>
+              </tr>
+            </thead>
+            <tbody id="internships-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="db-section">
+        <h3><span class="db-dot"></span> Applications Log</h3>
+        <div id="applications-log">
+          <div class="empty-state" style="padding:1rem;">
+            <p style="font-size:12px;">No applications yet</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DB = {
+  students: [],
+  applications: [],
+  internships: [
+    { id: 1, company: "Google", role: "SWE Intern", domain: "Software Development", minCgpa: 8.0, skills: ["Python","Java","Data Structures","C++"], stipend: "₹80,000/mo", duration: "3 months", location: "Bangalore", logo: "G" },
+    { id: 2, company: "Microsoft", role: "AI Research Intern", domain: "Data Science / AI", minCgpa: 7.5, skills: ["Python","Machine Learning","Deep Learning","NLP"], stipend: "₹75,000/mo", duration: "6 months", location: "Hyderabad", logo: "M" },
+    { id: 3, company: "Amazon", role: "Cloud Engineer Intern", domain: "Cloud & DevOps", minCgpa: 7.0, skills: ["Cloud (AWS/GCP)","Python","SQL","Node.js"], stipend: "₹70,000/mo", duration: "3 months", location: "Remote", logo: "A" },
+    { id: 4, company: "Flipkart", role: "Frontend Intern", domain: "Software Development", minCgpa: 6.5, skills: ["React","JavaScript","UI/UX Design"], stipend: "₹40,000/mo", duration: "2 months", location: "Bangalore", logo: "F" },
+    { id: 5, company: "ISRO", role: "Embedded Systems Intern", domain: "Hardware / Embedded", minCgpa: 7.5, skills: ["Embedded Systems","C++","Electronics"], stipend: "₹25,000/mo", duration: "2 months", location: "Chennai", logo: "I" },
+    { id: 6, company: "Zomato", role: "Data Analyst Intern", domain: "Data Science / AI", minCgpa: 6.0, skills: ["Python","SQL","Data Analysis"], stipend: "₹35,000/mo", duration: "3 months", location: "Gurgaon", logo: "Z" },
+    { id: 7, company: "PhonePe", role: "FinTech SWE Intern", domain: "Finance Technology", minCgpa: 7.0, skills: ["Java","JavaScript","SQL","Python"], stipend: "₹55,000/mo", duration: "4 months", location: "Bangalore", logo: "P" },
+    { id: 8, company: "Adobe", role: "Design Engineering Intern", domain: "UI/UX Design", minCgpa: 7.0, skills: ["UI/UX Design","JavaScript","React"], stipend: "₹60,000/mo", duration: "3 months", location: "Noida", logo: "Ad" },
+    { id: 9, company: "Razorpay", role: "Security Intern", domain: "Cybersecurity", minCgpa: 7.5, skills: ["Cybersecurity","Python","SQL","Java"], stipend: "₹50,000/mo", duration: "3 months", location: "Bangalore", logo: "R" },
+    { id: 10, company: "NVIDIA", role: "ML Infrastructure Intern", domain: "Data Science / AI", minCgpa: 8.5, skills: ["Machine Learning","Python","Deep Learning","Computer Vision","C++"], stipend: "₹90,000/mo", duration: "6 months", location: "Pune", logo: "N" },
+    { id: 11, company: "Infosys", role: "Full Stack Intern", domain: "Software Development", minCgpa: 5.5, skills: ["JavaScript","Java","SQL","React"], stipend: "₹20,000/mo", duration: "2 months", location: "Mysore", logo: "In" },
+    { id: 12, company: "Swiggy", role: "ML Ops Intern", domain: "Data Science / AI", minCgpa: 6.5, skills: ["Python","Machine Learning","SQL","Cloud (AWS/GCP)"], stipend: "₹45,000/mo", duration: "3 months", location: "Bangalore", logo: "Sw" },
+  ]
+};
+
+let currentProfile = null;
+
+function animateStat(id, target) {
+  let current = 0;
+  const step = Math.ceil(target / 30);
+  const el = document.getElementById(id);
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = current;
+    if (current >= target) clearInterval(timer);
+  }, 40);
+}
+
+function initStats() {
+  animateStat('stat-students', DB.students.length + 847);
+  animateStat('stat-internships', DB.internships.length);
+  animateStat('stat-matches', DB.applications.length + 2341);
+}
+
+function updateCgpa(v) {
+  document.getElementById('cgpa-display').textContent = parseFloat(v).toFixed(1);
+  document.getElementById('cgpa-fill').style.width = (v * 10) + '%';
+}
+
+function toggleSkill(el, skill) {
+  el.classList.toggle('selected');
+}
+
+function getSelectedSkills() {
+  return [...document.querySelectorAll('.skill-chip.selected')].map(e => e.textContent);
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event && event.target && event.target.classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach((el, i) => {
+    const tabs = ['profile','recommend','students','database'];
+    if (el.textContent.toLowerCase().includes(tabs[i].slice(0,5))) el.classList.toggle('active', tabs[i] === tab);
+  });
+  const tabOrder = ['profile','recommend','students','database'];
+  document.querySelectorAll('.nav-tab').forEach((el, i) => {
+    el.classList.toggle('active', tabOrder[i] === tab);
+  });
+  if (tab === 'students') renderStudents();
+  if (tab === 'database') renderDatabase();
+}
+
+function showNotif(elId, type, msg) {
+  const el = document.getElementById(elId);
+  el.innerHTML = `<div class="notification notif-${type}">${msg}</div>`;
+  setTimeout(() => { el.innerHTML = ''; }, 4000);
+}
+
+function saveProfile() {
+  const name = document.getElementById('inp-name').value.trim();
+  const email = document.getElementById('inp-email').value.trim();
+  const branch = document.getElementById('inp-branch').value;
+  const year = document.getElementById('inp-year').value;
+  const cgpa = parseFloat(document.getElementById('cgpa-slider').value);
+  const skills = getSelectedSkills();
+  const domain = document.getElementById('inp-domain').value;
+  const about = document.getElementById('inp-about').value.trim();
+
+  if (!name || !email || !branch || !year) {
+    showNotif('profile-notif', 'info', '⚠ Please fill in all required fields.');
+    return;
+  }
+  if (skills.length < 2) {
+    showNotif('profile-notif', 'info', '⚠ Please select at least 2 skills.');
+    return;
+  }
+
+  const profile = { id: Date.now(), name, email, branch, year, cgpa, skills, domain, about, registeredAt: new Date().toLocaleString() };
+  const existing = DB.students.findIndex(s => s.email === email);
+  if (existing >= 0) DB.students[existing] = profile;
+  else DB.students.push(profile);
+
+  currentProfile = profile;
+  showNotif('profile-notif', 'success', '✓ Profile saved! Generating AI recommendations...');
+
+  setTimeout(() => {
+    switchTab('recommend');
+    runAIRecommendations(profile);
+  }, 800);
+}
+
+function computeMatchScore(profile, internship) {
+  let score = 0;
+  const matchedSkills = profile.skills.filter(s => internship.skills.some(is => is.toLowerCase().includes(s.toLowerCase()) || s.toLowerCase().includes(is.toLowerCase())));
+  const skillScore = (matchedSkills.length / internship.skills.length) * 50;
+  score += skillScore;
+
+  if (profile.cgpa >= internship.minCgpa) {
+    const extra = profile.cgpa - internship.minCgpa;
+    score += Math.min(extra * 5, 20) + 10;
+  } else {
+    score -= (internship.minCgpa - profile.cgpa) * 15;
+  }
+
+  if (profile.domain && internship.domain === profile.domain) score += 20;
+  else if (profile.domain && internship.domain.includes(profile.domain.split('/')[0].trim())) score += 10;
+
+  const branchBonus = { "Computer Science": ["Software Development","Data Science / AI","Cybersecurity"], "Data Science": ["Data Science / AI","Software Development"], "Electronics & Communication": ["Hardware / Embedded","Cloud & DevOps"], "Mechanical Engineering": ["Hardware / Embedded"], "Information Technology": ["Software Development","Cloud & DevOps"] };
+  const bonusDomains = branchBonus[profile.branch] || [];
+  if (bonusDomains.includes(internship.domain)) score += 10;
+
+  return { score: Math.max(0, Math.min(100, Math.round(score))), matchedSkills };
+}
+
+async function runAIRecommendations(profile) {
+  const status = document.getElementById('ai-status');
+  const container = document.getElementById('results-container');
+
+  status.innerHTML = `<div class="ai-thinking"><div class="dots"><span></span><span></span><span></span></div><span style="font-size:13px;color:#0f4c81;">Claude AI is analyzing your profile and matching internships...</span></div>`;
+  container.innerHTML = '';
+
+  const scored = DB.internships.map(internship => ({
+    ...internship,
+    ...computeMatchScore(profile, internship)
+  })).sort((a, b) => b.score - a.score);
+
+  const top = scored.slice(0, 6);
+
+  const prompt = `You are an internship recommendation assistant. A student has the following profile:
+- Name: ${profile.name}
+- Branch: ${profile.branch}, ${profile.year}
+- CGPA: ${profile.cgpa}/10
+- Skills: ${profile.skills.join(', ')}
+- Preferred Domain: ${profile.domain || 'Open to any'}
+- About: ${profile.about || 'Not provided'}
+
+Based on this profile, here are the top matched internships (pre-scored by our algorithm):
+${top.map((i, idx) => `${idx+1}. ${i.company} - ${i.role} (${i.domain}) | Match: ${i.score}% | Matched skills: ${i.matchedSkills.join(', ') || 'none'} | Min CGPA: ${i.minCgpa}`).join('\n')}
+
+Write 2-3 sentences of personalized career advice for this student based on their profile and these matches. Be specific, encouraging, and actionable. Mention 1-2 specific companies by name. Keep it conversational.`;
+
+  try {
+    const resp = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await resp.json();
+    const advice = data.content?.[0]?.text || '';
+
+    status.innerHTML = '';
+    container.innerHTML = '';
+
+    if (advice) {
+      container.innerHTML += `<div class="result-intro">${advice}</div>`;
+    }
+
+    top.forEach((internship, idx) => {
+      const matchClass = internship.score >= 70 ? 'match-high' : internship.score >= 45 ? 'match-mid' : 'match-low';
+      const matchLabel = internship.score >= 70 ? `${internship.score}% Match` : internship.score >= 45 ? `${internship.score}% Match` : `${internship.score}% Match`;
+      const skillTags = internship.skills.map(s => {
+        const matched = internship.matchedSkills.some(ms => ms.toLowerCase().includes(s.toLowerCase()) || s.toLowerCase().includes(ms.toLowerCase()));
+        return `<span class="tag ${matched ? 'blue' : ''}">${s}</span>`;
+      }).join('');
+
+      container.innerHTML += `
+        <div class="card">
+          <div class="card-header">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:36px;height:36px;border-radius:8px;background:#0f4c81;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:11px;font-weight:700;color:#fff;flex-shrink:0;">${internship.logo}</div>
+              <div>
+                <div class="card-title">${internship.role}</div>
+                <div class="card-sub">${internship.company} · ${internship.location}</div>
+              </div>
+            </div>
+            <span class="match-badge ${matchClass}">${matchLabel}</span>
+          </div>
+          <div class="tags">${skillTags}</div>
+          <div class="internship-meta">
+            <div class="meta-item"><span class="meta-label">Stipend</span><span class="meta-val">${internship.stipend}</span></div>
+            <div class="meta-item"><span class="meta-label">Duration</span><span class="meta-val">${internship.duration}</span></div>
+            <div class="meta-item"><span class="meta-label">Domain</span><span class="meta-val">${internship.domain}</span></div>
+            <div class="meta-item"><span class="meta-label">Min CGPA</span><span class="meta-val">${internship.minCgpa}</span></div>
+          </div>
+          <button class="apply-btn" onclick="applyInternship(${internship.id}, '${internship.company}', '${internship.role}')">Apply Now →</button>
+        </div>
+      `;
+    });
+
+    DB.applications.push({ studentId: profile.id, studentName: profile.name, count: top.length, at: new Date().toLocaleString() });
+
+  } catch (e) {
+    status.innerHTML = '';
+    container.innerHTML = '';
+    scored.slice(0, 6).forEach(internship => {
+      const matchClass = internship.score >= 70 ? 'match-high' : internship.score >= 45 ? 'match-mid' : 'match-low';
+      container.innerHTML += `<div class="card"><div class="card-header"><div><div class="card-title">${internship.role} — ${internship.company}</div><div class="card-sub">${internship.domain} · ${internship.location}</div></div><span class="match-badge ${matchClass}">${internship.score}%</span></div><div class="tags">${internship.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div><div class="internship-meta"><div class="meta-item"><span class="meta-label">Stipend</span><span class="meta-val">${internship.stipend}</span></div><div class="meta-item"><span class="meta-label">Duration</span><span class="meta-val">${internship.duration}</span></div></div><button class="apply-btn" onclick="applyInternship(${internship.id},'${internship.company}','${internship.role}')">Apply →</button></div>`;
+    });
+  }
+}
+
+function applyInternship(id, company, role) {
+  if (!currentProfile) return;
+  const exists = DB.applications.find(a => a.internshipId === id && a.studentId === currentProfile.id);
+  if (exists) { alert('Already applied to this internship!'); return; }
+  DB.applications.push({ internshipId: id, studentId: currentProfile.id, studentName: currentProfile.name, company, role, status: 'Applied', at: new Date().toLocaleString() });
+  alert(`✓ Application submitted to ${company} for ${role}!`);
+}
+
+function renderStudents() {
+  const list = document.getElementById('students-list');
+  const lbl = document.getElementById('student-count-lbl');
+  lbl.textContent = `${DB.students.length} student${DB.students.length !== 1 ? 's' : ''} in database`;
+
+  if (!DB.students.length) {
+    list.innerHTML = '<div class="empty-state"><div class="empty-icon">👩‍🎓</div><p>No students registered yet</p></div>';
+    return;
+  }
+
+  list.innerHTML = DB.students.map(s => {
+    const initials = s.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+    const cgpaColor = s.cgpa >= 8 ? '#155724' : s.cgpa >= 6.5 ? '#856404' : '#842029';
+    const cgpaBg = s.cgpa >= 8 ? '#d4edda' : s.cgpa >= 6.5 ? '#fff3cd' : '#fde8e8';
+    return `
+      <div class="profile-card">
+        <div class="profile-head">
+          <div class="avatar">${initials}</div>
+          <div>
+            <div style="font-family:var(--font-head);font-size:15px;font-weight:600;">${s.name}</div>
+            <div style="font-size:12px;color:var(--muted);">${s.branch} · ${s.year}</div>
+          </div>
+          <div style="margin-left:auto;text-align:right;">
+            <span style="background:${cgpaBg};color:${cgpaColor};padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;">${s.cgpa.toFixed(1)} GPA</span>
+          </div>
+        </div>
+        <div class="tags">${s.skills.map(sk => `<span class="tag blue">${sk}</span>`).join('')}</div>
+        <div style="margin-top:8px;font-size:11px;color:var(--hint);">Registered: ${s.registeredAt}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderDatabase() {
+  const tbody = document.getElementById('internships-tbody');
+  tbody.innerHTML = DB.internships.map(i => `
+    <tr>
+      <td style="color:var(--muted);font-family:monospace;">#${i.id}</td>
+      <td style="font-weight:500;">${i.company}</td>
+      <td>${i.role}</td>
+      <td><span class="tag">${i.domain}</span></td>
+      <td style="text-align:center;">${i.minCgpa}</td>
+      <td><div class="tags" style="margin-top:0;">${i.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div></td>
+    </tr>
+  `).join('');
+
+  const statsEl = document.getElementById('db-stats');
+  statsEl.innerHTML = `
+    <div class="stat-card"><span class="stat-num">${DB.internships.length}</span><span class="stat-lbl">Internship Listings</span></div>
+    <div class="stat-card"><span class="stat-num">${DB.students.length}</span><span class="stat-lbl">Students Registered</span></div>
+    <div class="stat-card"><span class="stat-num">${DB.applications.length}</span><span class="stat-lbl">Applications</span></div>
+    <div class="stat-card"><span class="stat-num">${[...new Set(DB.internships.map(i=>i.domain))].length}</span><span class="stat-lbl">Domains Covered</span></div>
+  `;
+
+  const appLog = document.getElementById('applications-log');
+  if (!DB.applications.length) {
+    appLog.innerHTML = '<div class="empty-state" style="padding:1rem;"><p style="font-size:12px;">No applications yet</p></div>';
+  } else {
+    const realApps = DB.applications.filter(a => a.internshipId);
+    appLog.innerHTML = realApps.length ? `
+      <table class="db-table">
+        <thead><tr><th>Student</th><th>Company</th><th>Role</th><th>Status</th><th>Applied At</th></tr></thead>
+        <tbody>${realApps.map(a => `
+          <tr>
+            <td style="font-weight:500;">${a.studentName}</td>
+            <td>${a.company}</td>
+            <td>${a.role}</td>
+            <td><span class="match-badge match-high">${a.status}</span></td>
+            <td style="color:var(--muted);font-size:11px;">${a.at}</td>
+          </tr>
+        `).join('')}</tbody>
+      </table>
+    ` : '<div class="empty-state" style="padding:1rem;"><p style="font-size:12px;">No applications yet</p></div>';
+  }
+}
+
+initStats();
+
+const tabs = document.querySelectorAll('.nav-tab');
+tabs.forEach((tab, i) => {
+  const ids = ['profile','recommend','students','database'];
+  tab.onclick = () => switchTab(ids[i]);
+});
+</script>
